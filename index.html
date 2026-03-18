@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">U</div>
+                <span>udemy</span>
+            </div>
+
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="search-input" type="text" placeholder="What do you want to learn?" onkeypress="if(event.keyCode===13) performSearch()">
+            </div>
+
+            <div class="nav-actions">
+                <div onclick="toggleCategories()" class="categories-btn">
+                    Categories <i id="cat-arrow" class="fa-solid fa-chevron-down"></i>
+                </div>
+                <button onclick="showLogin()" class="login-btn">Log in</button>
+                <button onclick="showSignup()" class="signup-btn">Sign up</button>
+                <i onclick="toggleCart()" class="fa-solid fa-cart-shopping cart-icon"></i>
+                <i onclick="toggleMobileMenu()" id="mobile-menu-btn" class="fa-solid fa-bars mobile-menu-btn"></i>
+            </div>
+        </div>
+
+        <!-- Categories Dropdown -->
+        <div id="categories-dropdown" class="categories-dropdown">
+            <div class="dropdown-header">POPULAR TOPICS</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Development</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Business</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Design</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Marketing</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Data Science</div>
+            <div onclick="selectCategory(this)" class="dropdown-item">Lifestyle</div>
+        </div>
+
+        <!-- Secondary Menu -->
+        <div class="secondary-menu">
+            <div class="menu-container">
+                <a onclick="filterByCategory('Development')" class="menu-item">Development</a>
+                <a onclick="filterByCategory('Business')" class="menu-item">Business</a>
+                <a onclick="filterByCategory('Design')" class="menu-item">Design</a>
+                <a onclick="filterByCategory('Marketing')" class="menu-item">Marketing</a>
+                <a onclick="filterByCategory('Data Science')" class="menu-item">Data Science</a>
+                <a onclick="filterByCategory('Lifestyle')" class="menu-item">Lifestyle</a>
+                <a onclick="filterByCategory('Photography')" class="menu-item">Photography</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-search">
+            <input id="mobile-search-input" type="text" placeholder="Search for courses" onkeypress="if(event.keyCode===13) performSearch()">
+        </div>
+        <div class="mobile-categories">
+            <div onclick="filterByCategory('Development');closeMobileMenu()" class="mobile-category">Development</div>
+            <div onclick="filterByCategory('Business');closeMobileMenu()" class="mobile-category">Business</div>
+            <div onclick="filterByCategory('Design');closeMobileMenu()" class="mobile-category">Design</div>
+            <div onclick="filterByCategory('Marketing');closeMobileMenu()" class="mobile-category">Marketing</div>
+            <div onclick="filterByCategory('Data Science');closeMobileMenu()" class="mobile-category">Data Science</div>
+            <div onclick="filterByCategory('Lifestyle');closeMobileMenu()" class="mobile-category">Lifestyle</div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">NEW: AI-POWERED COURSES</div>
+            <h1 class="hero-title">Learning that gets you ahead</h1>
+            <p class="hero-subtitle">Build skills with world-class instructors</p>
+            <div class="hero-buttons">
+                <button onclick="document.getElementById('recommended').scrollIntoView({ behavior: 'smooth' })" class="btn-primary">Browse Courses</button>
+                <button onclick="watchVideo()" class="btn-secondary"><i class="fa-solid fa-play"></i> Watch Intro</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- RECOMMENDED SECTION -->
+    <section id="recommended" class="section">
+        <div class="section-header">
+            <div>
+                <div class="section-badge">RECOMMENDED FOR YOU</div>
+                <h2 class="section-title">Recommended Courses</h2>
+            </div>
+            <button onclick="clearFilters()" class="clear-btn">Clear filters</button>
+        </div>
+
+        <div id="recommended-grid" class="courses-grid">
+            <!-- JS populated -->
+        </div>
+    </section>
+
+    <!-- TOPICS SECTION -->
+    <section class="topics-section">
+        <div class="topics-container">
+            <div class="topics-left">
+                <div class="topics-label">EXPLORE TOPICS</div>
+                <h3 class="topics-title">What would you like to learn?</h3>
+                <div class="suggest-box">
+                    <input id="topic-input" type="text" placeholder="Suggest a topic (e.g. Python)" class="suggest-input">
+                    <button onclick="suggestTopic()" class="suggest-btn">Suggest</button>
+                </div>
+            </div>
+            
+            <div class="topics-right">
+                <div class="trending-label">Trending</div>
+                <div id="topics-grid" class="topics-grid">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR SECTION -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <div class="section-badge">MOST POPULAR</div>
+                <h2 class="section-title">Popular Courses</h2>
+            </div>
+            <button onclick="viewAll()" class="view-all-btn">View all courses →</button>
+        </div>
+
+        <div id="popular-grid" class="courses-grid">
+            <!-- JS populated -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">U</div>
+                        <span>udemy</span>
+                    </div>
+                    <p>Learn anything. Achieve everything.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Udemy</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="#">Teach on Udemy</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Forum</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>© 2025 Udemy, Inc. All rights reserved.</div>
+                <div class="footer-lang">🌐 English (US)</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span onclick="hideModal()" class="modal-close">×</span>
+            <div id="modal-inner">
+                <!-- JS populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
